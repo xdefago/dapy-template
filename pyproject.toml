@@ -8,6 +8,11 @@ dependencies = [
     "dapy[ui] @ git+https://github.com/xdefago/dapy.git",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+]
+
 [project.optional-dependencies]
 json = [
     "dapy[json] @ git+https://github.com/xdefago/dapy.git",
@@ -26,8 +31,3 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.uv]
-dev-dependencies = [
-    "pytest>=9.0",
-]
