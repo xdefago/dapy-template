@@ -38,7 +38,7 @@ def main() -> None:
     sim = Simulator.from_system(system, algorithm, settings=settings)
     sim.start()
 
-    initiator = Pid(0)
+    initiator = Pid(1)
     initial_event = Start(target=initiator)
 
     print(f"Initiating broadcast from process {initiator}")
