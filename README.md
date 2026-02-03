@@ -9,9 +9,9 @@ https://github.com/xdefago/dapy-template
 
 - **Python 3.13+**
 - **git** installed (required because dependencies are installed from GitHub)
-- One of: **uv** (recommended), **pip**, or **poetry**
+- **uv** (recommended)
 
-> If you do not have git installed on macOS, install Xcode Command Line Tools.
+> If you do not have git installed: on macOS install Xcode Command Line Tools; on Windows install Git for Windows; on Linux install the `git` package from your distro.
 
 ## Quick Start (using the template on GitHub)
 
@@ -19,25 +19,18 @@ https://github.com/xdefago/dapy-template
 2. Click **Use this template** to create your own repository.
 3. Clone your new repo and install dependencies:
 
-### Using uv (recommended)
+### Using uv
 ```bash
 uv sync
 ```
+Continue directly at the verification of the installation.
 
-### Using pip
-```bash
-pip install -r requirements.txt
-```
-
-### Using poetry
-```bash
-poetry install
-```
+> `uv sync` installs **dapyview** (trace viewer) automatically because this template includes the GUI runtime dependencies via `dapy[ui]`.
 
 ## Verify Installation
 
 ```bash
-python -c "import dapy; print(dapy.__version__)"
+uv run python -c "import importlib.metadata as m; print(m.version('dapy'))"
 ```
 
 ## Project Structure
@@ -75,18 +68,37 @@ This creates a trace file in traces/ and prints basic statistics.
 ### Visualize with dapyview
 
 ```bash
+uv run dapyview traces/broadcast_trace.pkl
+```
+
+Why `uv run`?
+- `uv` installs executables (like `dapyview`) inside the project’s `.venv/bin/` directory.
+- `uv run ...` automatically uses that environment, so you don’t need to activate it or modify your PATH.
+
+If you prefer a one-time setup, you can activate the venv and then run `dapyview` directly:
+```bash
+source .venv/bin/activate
 dapyview traces/broadcast_trace.pkl
 ```
 
+If you see `ModuleNotFoundError: No module named 'PySide6'`, run:
+```bash
+rm uv.lock
+uv sync
+```
+This ensures the GUI dependencies are installed.
+
 ## Start Your Own Algorithm
 
-1. Edit src/my_algo/algorithm.py
-2. Uncomment and wire your algorithm in src/my_algo/run_my_algo.py
+1. Edit `src/my_algo/algorithm.py`
+2. Uncomment and wire your algorithm in `src/my_algo/run_my_algo.py`
 3. Run it:
 
 ```bash
 uv run run-my-algo
 ```
+
+NB: you can of course rename `my_algo` to a more explicit and informative name. To do this, you need to update the python file as well as adapt the `pyproject.toml` file with the new name.
 
 ## Dependency Notes (GitHub sources)
 
@@ -99,6 +111,8 @@ If you cannot use GitHub dependencies, you can later replace them with a PyPI re
 
 ## Tests
 
+You can run tests if you installed `pytest` with the developper dependencies with `uv sync`.
+
 ```bash
 uv run pytest
 ```
@@ -109,6 +123,18 @@ uv run pytest
 - dapyview guide: https://xdefago.github.io/dapy/dapyview-guide.html
 - API docs: https://xdefago.github.io/dapy/api
 
+---
+
 ## License
 
 Use any license you prefer for your own repository.
+
+## Appendix: Alternative installers (for advanced users)
+
+If you already know what you're doing and prefer another tool, you can install
+dependencies with your tool of choice:
+
+- **pip**: `pip install -r requirements.txt`
+- **poetry**: `poetry install`
+
+Most users should ignore this appendix and just use `uv`.

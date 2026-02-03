@@ -1,7 +1,9 @@
 [project]
+# Update these for your project
 name = "dapy-template"
 version = "0.1.0"
 description = "Template for distributed algorithms using dapy + dapyview"
+
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -19,15 +21,15 @@ json = [
 ]
 
 [project.scripts]
+# Add your own CLI entry points here (e.g., run-my-algo)
 run-bcast = "broadcast.run_bcast:main"
 run-my-algo = "my_algo.run_my_algo:main"
 
 [build-system]
-requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["uv_build>=0.9.28,<0.10.0"]
+build-backend = "uv_build"
 
-[tool.setuptools]
-package-dir = {"" = "src"}
+[tool.uv.build-backend]
+# If you rename or add top-level packages under src/, update this list
+module-name = ["broadcast", "my_algo"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
