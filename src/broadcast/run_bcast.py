@@ -5,7 +5,6 @@ Run with: uv run run-bcast
 Or: uv run python -m broadcast.run_bcast
 """
 
-from datetime import timedelta
 from pathlib import Path
 
 from dapy.core import Asynchronous, Pid, Ring, System
@@ -17,6 +16,7 @@ from .algo.algorithm import BroadcastAlgorithm, Start
 def main() -> None:
     """Run the broadcast algorithm simulation."""
 
+    # 1. Create the system with its topology and synchrony.
     system = System(
         topology=Ring.of_size(5),
         synchrony=Asynchronous(),
@@ -29,15 +29,19 @@ def main() -> None:
     print(f"Synchrony: {type(system.synchrony).__name__}")
     print()
 
+    # 2. Instantiate the algorithm
     algorithm = BroadcastAlgorithm(system)
     print(f"Algorithm: {algorithm.name}")
     print()
 
+    # 3. Create the simulator (e.g., with trace enabled)
     settings = Settings(enable_trace=True)
-
     sim = Simulator.from_system(system, algorithm, settings=settings)
+
+    # 4. Start the simulator (initializes processes' states)
     sim.start()
 
+    # 5. Create and schedule the initial event that starts the broadcast from process p1
     initiator = Pid(1)
     initial_event = Start(target=initiator)
 
@@ -45,13 +49,18 @@ def main() -> None:
     sim.schedule(event=initial_event)
     print()
 
+    # 6. Run the simulation to completion (until no more events are left)
     print("Running simulation...")
     sim.run_to_completion()
     print()
 
+    # The simulator can also be run step-by-step if needed:
+    # while not sim.is_complete():
+    #     sim.step()
+
+    # 7. Optionally, save the trace to a file for later visualization
     traces_dir = Path("traces")
     traces_dir.mkdir(exist_ok=True)
-
     trace_file = traces_dir / "broadcast_trace.pkl"
 
     with open(trace_file, "wb") as f:
