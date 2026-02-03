@@ -29,11 +29,13 @@ def main() -> None:
     print("Then uncomment the algorithm instantiation in run_my_algo.py")
     return
 
-    # settings = Settings(enable_trace=True)
-    # sim = Simulator.from_system(system, algorithm, settings=settings)
-    # sim.start()
-    # sim.schedule(event=MySignal(target=Pid(0)))
-    # sim.run_to_completion()
+    # Sample code to run your algorithm once implemented
+    algorithm = MyAlgorithm(system)
+    settings = Settings(enable_trace=True)
+    sim = Simulator.from_system(system, algorithm, settings=settings)
+    sim.start()
+    sim.schedule(event=MySignal(target=Pid(1)))
+    sim.run_to_completion()
 
 
 if __name__ == "__main__":

@@ -14,11 +14,11 @@ def test_broadcast_reaches_all_processes() -> None:
     sim = Simulator.from_system(system, algorithm, settings=settings)
     sim.start()
 
-    sim.schedule(event=Start(target=Pid(0)))
+    sim.schedule(event=Start(target=Pid(1)))
     sim.run_to_completion()
 
-    for pid in range(5):
-        state = sim.current_configuration[Pid(pid)]
+    for pid in sim.system.processes():
+        state = sim.current_configuration[pid]
         assert isinstance(state, BroadcastState)
         assert state.has_sent
         assert state.value == 42
