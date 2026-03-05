@@ -2,8 +2,7 @@
 
 A ready-to-use template for developing distributed algorithms with **dapy** and visualizing traces with **dapyview**.
 
-This folder is intended to become the public GitHub template repository:
-https://github.com/xdefago/dapy-template
+The [dapy repository](https://github.com/xdefago/dapy) contains additional information.
 
 ## Prerequisites
 
