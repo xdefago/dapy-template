@@ -101,7 +101,7 @@ NB: you can of course rename `my_algo` to a more explicit and informative name. 
 
 ## Dependency Notes (GitHub sources)
 
-All dependencies use GitHub URLs (e.g., dapy[ui] @ git+https://github.com/xdefago/dapy.git).
+All dependencies use GitHub URLs (e.g., `dapy[ui] @ git+https://github.com/xdefago/dapy.git`).
 Make sure:
 - You have git installed
 - Your network allows GitHub access (https)
