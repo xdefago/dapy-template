@@ -55,8 +55,8 @@ def main() -> None:
     print()
 
     # The simulator can also be run step-by-step if needed:
-    # while not sim.is_complete():
-    #     sim.step()
+    # while not sim.is_finished():
+    #     sim.advance_step()
 
     # 7. Optionally, save the trace to a file for later visualization
     traces_dir = Path("traces")
